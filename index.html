@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttorneyIntake.com | AI-Powered Client Intake for Law Firms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --dark-gray: #0a0a0a;
+            --lighter-black: #1a1a1a;
+            --orange-primary: #ff6b35;
+            --orange-secondary: #ff8c42;
+            --orange-dark: #e85d2c;
+            --white: #ffffff;
+            --gray-light: #a0a0a0;
+            --gray-mid: #666666;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Spectral', serif;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.05) 0%, var(--black) 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 0%, rgba(255, 107, 53, 0.03) 50%, transparent 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 107, 53, 0.03) 2px, rgba(255, 107, 53, 0.03) 4px);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--orange-primary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border: 1px solid var(--orange-primary);
+            border-radius: 50px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .hero h1 .highlight {
+            color: var(--orange-primary);
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--orange-primary);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--orange-primary);
+        }
+
+        .cta-button:hover {
+            background: var(--orange-dark);
+            border-color: var(--orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--white);
+            margin-left: 1rem;
+        }
+
+        .cta-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--lighter-black);
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-item .number {
+            font-family: 'Spectral', serif;
+            font-size: 4rem;
+            color: var(--orange-primary);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item .label {
+            color: var(--gray-light);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--orange-primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: var(--gray-light);
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--dark-gray);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: var(--lighter-black);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--orange-primary);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateX(10px);
+            border-left-width: 5px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .problem-card p {
+            color: var(--gray-light);
+            line-height: 1.7;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--lighter-black);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange-primary), var(--orange-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--orange-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .feature-card p {
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            color: var(--gray-light);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--orange-primary);
+            font-weight: bold;
+        }
+
+        /* Integrations Section */
+        .integrations-section {
+            background: var(--dark-gray);
+        }
+
+        .integrations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .integration-card {
+            background: var(--lighter-black);
+            padding: 2.5rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .integration-card:hover {
+            border-color: var(--orange-primary);
+            transform: scale(1.05);
+        }
+
+        .integration-card h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        /* Use Cases */
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .use-case {
+            background: linear-gradient(135deg, var(--lighter-black) 0%, var(--dark-gray) 100%);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .use-case:hover {
+            border-color: var(--orange-primary);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .use-case h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .use-case p {
+            color: var(--gray-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .use-case ul {
+            list-style: none;
+        }
+
+        .use-case li {
+            color: var(--gray-light);
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .use-case li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--orange-primary);
+            font-weight: bold;
+        }
+
+        /* Two Column Section */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .two-column h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .two-column p {
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .two-column ul {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .two-column li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--gray-light);
+            font-size: 1.05rem;
+        }
+
+        .two-column li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--orange-primary);
+            font-size: 1.2rem;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: var(--dark-gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial {
+            background: var(--lighter-black);
+            padding: 3rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--orange-primary);
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--white);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-metric {
+            font-size: 2.5rem;
+            color: var(--orange-primary);
+            font-family: 'Spectral', serif;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-author {
+            font-size: 1rem;
+            color: var(--gray-light);
+        }
+
+        .testimonial-firm {
+            font-size: 0.9rem;
+            color: var(--gray-mid);
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-secondary) 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            color: var(--white);
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .cta-button {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--white);
+            font-size: 1.2rem;
+            padding: 1.4rem 3.5rem;
+        }
+
+        .final-cta .cta-button:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--orange-primary);
+            font-weight: 500;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-light);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: var(--orange-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-mid);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .cta-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .final-cta h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .stat-item .number {
+                font-size: 3rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Subtle animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">AI-Powered Legal Intake</div>
+            <h1>Never miss another <span class="highlight">qualified lead</span></h1>
+            <p>24/7 AI voice and chat intake that qualifies prospects, schedules consultations, and integrates with your practice management software—automatically.</p>
+            <a href="#demo" class="cta-button">Schedule a Demo</a>
+            <a href="#features" class="cta-secondary">See How It Works</a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="number">47%</div>
+                <div class="label">Average conversion increase</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">24/7</div>
+                <div class="label">Never closed coverage</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">90%</div>
+                <div class="label">Reduction in missed calls</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">&lt;2min</div>
+                <div class="label">Average response time</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="section-content">
+            <div class="section-header fade-in">
+                <div class="section-label">The Problem</div>
+                <h2>Your intake process is costing you cases</h2>
+                <p>Every missed call, delayed response, and after-hours inquiry represents lost revenue for your firm.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card fade-in">
+                    <h3>After-Hours Inquiries</h3>
+                    <p>60% of potential clients contact law firms outside business hours. Without immediate response, they're calling your competitors.</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <h3>High Call Volume</h3>
+                    <p>Staff overwhelmed with intake calls can't focus on high-value work. Important leads slip through during peak times.</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <h3>Inconsistent Qualification</h3>
+                    <p>Manual intake leads to inconsistent screening, poor data capture, and difficulty prioritizing valuable cases.</p>
+                </div>
+                <div class="problem-card fade-in">
+                    <h3>Slow Follow-Up</h3>
+                    <p>Delays in scheduling consultations or collecting information give prospects time to reconsider or find another firm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="section-content">
+            <div class="section-header fade-in">
+                <div class="section-label">Solution</div>
+                <h2>Omnichannel intake that works around the clock</h2>
+                <p>One platform that handles voice calls, web chat, SMS, and email—with intelligent AI that qualifies, engages, and converts.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📞</div>
+                    <h3>AI Voice Agents</h3>
+                    <p>Human-like voice AI that answers calls instantly, conducts intelligent intake interviews, and qualifies prospects based on your criteria.</p>
+                    <ul class="feature-list">
+                        <li>Natural conversation with context awareness</li>
+                        <li>Practice area-specific questioning</li>
+                        <li>Conflict checking and urgency detection</li>
+                        <li>Automatic call transcription and summarization</li>
+                        <li>Seamless handoff to attorneys for qualified leads</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💬</div>
+                    <h3>Intelligent Chat</h3>
+                    <p>Website chat that engages visitors instantly, qualifies cases, and captures complete contact information before they leave.</p>
+                    <ul class="feature-list">
+                        <li>Embedded on your website in minutes</li>
+                        <li>Lead qualification and case assessment</li>
+                        <li>Document collection and upload</li>
+                        <li>Appointment scheduling integration</li>
+                        <li>Mobile-optimized experience</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📅</div>
+                    <h3>Smart Scheduling</h3>
+                    <p>Automated appointment booking that syncs with attorney calendars, sends reminders, and reduces no-shows.</p>
+                    <ul class="feature-list">
+                        <li>Real-time calendar integration</li>
+                        <li>Automated confirmation and reminders</li>
+                        <li>Rescheduling and cancellation handling</li>
+                        <li>Attorney availability management</li>
+                        <li>Follow-up automation for no-shows</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📊</div>
+                    <h3>Lead Intelligence</h3>
+                    <p>Sophisticated qualification logic that scores leads, identifies high-value cases, and routes to the right attorney.</p>
+                    <ul class="feature-list">
+                        <li>Custom scoring criteria by practice area</li>
+                        <li>Sentiment analysis and urgency detection</li>
+                        <li>Geographic and jurisdictional filtering</li>
+                        <li>Case value estimation</li>
+                        <li>Automated lead prioritization</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Seamless Integrations</h3>
+                    <p>Native connections to your existing practice management software—no duplicate data entry required.</p>
+                    <ul class="feature-list">
+                        <li>Clio, MyCase, PracticePanther, Litify</li>
+                        <li>CRM and marketing platforms</li>
+                        <li>Calendar and scheduling tools</li>
+                        <li>Document management systems</li>
+                        <li>Billing and payment processors</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Compliance & Security</h3>
+                    <p>Enterprise-grade security with full compliance for attorney-client privilege and confidentiality requirements.</p>
+                    <ul class="feature-list">
+                        <li>End-to-end encryption</li>
+                        <li>SOC 2 Type II certified infrastructure</li>
+                        <li>Consent and disclosure protocols</li>
+                        <li>Data retention controls</li>
+                        <li>HIPAA-compliant for sensitive cases</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="problem-section">
+        <div class="section-content">
+            <div class="section-header fade-in">
+                <div class="section-label">Process</div>
+                <h2>From inquiry to consultation in minutes</h2>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>Automated intake that feels personal</h3>
+                    <p>Our AI conducts natural, empathetic conversations that gather all the information you need while making prospects feel heard and valued.</p>
+                    <p>Every interaction is recorded, transcribed, and summarized—with key facts extracted and organized for immediate attorney review.</p>
+                </div>
+                <div>
+                    <ul>
+                        <li>Prospect contacts firm via phone, chat, SMS, or web form</li>
+                        <li>AI agent engages immediately with personalized greeting</li>
+                        <li>Intelligent questioning based on practice area and case type</li>
+                        <li>Lead scoring and qualification in real-time</li>
+                        <li>Automatic scheduling or routing to appropriate attorney</li>
+                        <li>Complete case summary synced to your practice management system</li>
+                        <li>Automated follow-up sequences to nurture leads</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations -->
+    <section class="integrations-section" id="integrations">
+        <div class="section-content">
+            <div class="section-header fade-in">
+                <div class="section-label">Integrations</div>
+                <h2>Works with the tools you already use</h2>
+                <p>Native integrations with leading practice management and legal software platforms.</p>
+            </div>
+            <div class="integrations-grid">
+                <div class="integration-card fade-in">
+                    <h4>Clio</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>MyCase</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>PracticePanther</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Litify</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Lawmatics</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Calendly</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Google Calendar</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Outlook</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>HubSpot</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Salesforce</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Zapier</h4>
+                </div>
+                <div class="integration-card fade-in">
+                    <h4>Slack</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="practice-areas">
+        <div class="section-content">
+            <div class="section-header fade-in">
+                <div class="section-label">Practice Areas</div>
+                <h2>Specialized intake for every practice</h2>
+                <p>Custom-tailored AI agents configured for the unique requirements of your practice area.</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case fade-in">
+                    <h3>Personal Injury</h3>
+                    <p>High-volume intake that qualifies cases based on injury severity, liability, and case value.</p>
+                    <ul>
+                        <li>Accident details and injury assessment</li>
+                        <li>Medical treatment documentation</li>
+                        <li>Insurance information capture</li>
+                        <li>Statute of limitations tracking</li>
+                        <li>Multi-language support</li>
+                    </ul>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Family Law</h3>
+                    <p>Sensitive, empathetic intake for divorce, custody, and domestic matters.</p>
+                    <ul>
+                        <li>Confidential information collection</li>
+                        <li>Asset and custody documentation</li>
+                        <li>Emotional tone detection</li>
+                        <li>Urgency and safety assessment</li>
+                        <li>Document checklist automation</li>
+                    </ul>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Criminal Defense</h3>
+                    <p>Rapid response intake for urgent criminal matters requiring immediate attention.</p>
+                    <ul>
+                        <li>Charge and jurisdiction identification</li>
+                        <li>Timeline and deadline tracking</li>
+                        <li>Bail and court date information</li>
+                        <li>Attorney availability matching</li>
+                        <li>Privileged communication protocols</li>
+                    </ul>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Immigration</h3>
+                    <p>Multilingual intake with complex case type routing and documentation management.</p>
+                    <ul>
+                        <li>Visa type and status assessment</li>
+                        <li>Timeline and deadline management</li>
+                        <li>Document requirements checklist</li>
+                        <li>Language preference routing</li>
+                        <li>Jurisdictional complexity handling</li>
+                    </ul>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Estate Planning</h3>
+                    <p>Consultative intake that educates prospects while gathering essential planning information.</p>
+                    <ul>
+                        <li>Asset inventory collection</li>
+                        <li>Family structure documentation</li>
+                        <li>Goals and concerns assessment</li>
+                        <li>Service package recommendations</li>
+                        <li>Educational content delivery</li>
+                    </ul>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Business & Corporate</h3>
+                    <p>Professional intake for corporate clients with entity-specific qualification criteria.</p>
+                    <ul>
+                        <li>Business type and structure</li>
+                        <li>Matter complexity assessment</li>
+                        <li>Budget and timeline expectations</li>
+                        <li>Conflict checking automation</li>
+                        <li>Multi-stakeholder coordination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-content">
+            <div class="section-header fade-in">
+                <div class="section-label">Results</div>
+                <h2>Real impact for law firms</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial fade-in">
+                    <div class="testimonial-text">"We went from losing 40% of after-hours calls to capturing nearly every inquiry. The AI qualifies better than our previous intake coordinator did."</div>
+                    <div class="testimonial-metric">$180K</div>
+                    <div class="testimonial-author">additional monthly revenue from after-hours intake</div>
+                    <div class="testimonial-firm">Personal Injury Firm, Chicago</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <div class="testimonial-text">"AttorneyIntake handles our entire first-contact process. Our attorneys only talk to qualified, scheduled prospects. It's completely transformed our efficiency."</div>
+                    <div class="testimonial-metric">62%</div>
+                    <div class="testimonial-author">increase in consultation show-rate</div>
+                    <div class="testimonial-firm">Family Law Practice, Austin</div>
+                </div>
+                <div class="testimonial fade-in">
+                    <div class="testimonial-text">"The Clio integration means zero duplicate data entry. A prospect calls, AI qualifies them, and they're in our CRM with a scheduled consultation before we even review the case."</div>
+                    <div class="testimonial-metric">15 hrs</div>
+                    <div class="testimonial-author">saved per week on intake administration</div>
+                    <div class="testimonial-firm">Immigration Law Firm, Miami</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="demo">
+        <div class="section-content">
+            <h2>Stop losing qualified leads</h2>
+            <p>See how AttorneyIntake can transform your client acquisition with intelligent, 24/7 AI-powered intake.</p>
+            <a href="mailto:hello@attorneyintake.com" class="cta-button">Schedule Your Demo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>AttorneyIntake.com</h4>
+                <p>AI-powered intake solutions for modern law firms. Never miss another qualified lead.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Solutions</h4>
+                <a href="#features">AI Voice Agents</a>
+                <a href="#features">Intelligent Chat</a>
+                <a href="#integrations">Integrations</a>
+                <a href="#practice-areas">Practice Areas</a>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Security & Compliance</a>
+                <a href="#">Case Studies</a>
+                <a href="#">Pricing</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: hello@attorneyintake.com</p>
+                <p>Phone: (855) 555-INTAKE</p>
+                <p>Mon-Fri 9am-6pm CT</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AttorneyIntake.com. All rights reserved. | <a href="#" style="color: var(--gray-mid);">Privacy Policy</a> | <a href="#" style="color: var(--gray-mid);">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
